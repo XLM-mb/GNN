@@ -1,0 +1,367 @@
+{
+  "versions": {
+    "torch": "2.10.0+cpu",
+    "numpy": "2.1.3",
+    "torch_geometric": "2.8.1",
+    "dgl": "未安装"
+  },
+  "edge_case_comparison": [
+    {
+      "case": "普通无向图(路径 0-1-2-3)",
+      "dtype": "float64",
+      "num_nodes": 4,
+      "num_edges": 6,
+      "in_features": 8,
+      "out_features": 4,
+      "output_shape": [
+        4,
+        4
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 1.3877787807814457e-17,
+      "max_abs_err_vs_numpy_formula": 2.220446049250313e-16,
+      "max_abs_err_vs_pyg": 0.0
+    },
+    {
+      "case": "孤立点(节点 3、4 无边)",
+      "dtype": "float64",
+      "num_nodes": 5,
+      "num_edges": 4,
+      "in_features": 8,
+      "out_features": 4,
+      "output_shape": [
+        5,
+        4
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 0.0,
+      "max_abs_err_vs_numpy_formula": 4.440892098500626e-16,
+      "max_abs_err_vs_pyg": 0.0
+    },
+    {
+      "case": "自环(输入已含自环，节点 3 有两条)",
+      "dtype": "float64",
+      "num_nodes": 4,
+      "num_edges": 7,
+      "in_features": 8,
+      "out_features": 4,
+      "output_shape": [
+        4,
+        4
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 0.0,
+      "max_abs_err_vs_numpy_formula": 4.440892098500626e-16,
+      "max_abs_err_vs_pyg": 0.0
+    },
+    {
+      "case": "重复边(每条边出现 3 次)",
+      "dtype": "float64",
+      "num_nodes": 4,
+      "num_edges": 18,
+      "in_features": 8,
+      "out_features": 4,
+      "output_shape": [
+        4,
+        4
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 2.220446049250313e-16,
+      "max_abs_err_vs_numpy_formula": 2.220446049250313e-16,
+      "max_abs_err_vs_pyg": 0.0
+    },
+    {
+      "case": "空图 N=5, E=0",
+      "dtype": "float64",
+      "num_nodes": 5,
+      "num_edges": 0,
+      "in_features": 8,
+      "out_features": 4,
+      "output_shape": [
+        5,
+        4
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 0.0,
+      "max_abs_err_vs_numpy_formula": 0.0,
+      "max_abs_err_vs_pyg": 0.0
+    },
+    {
+      "case": "空图 N=0, E=0",
+      "dtype": "float64",
+      "num_nodes": 0,
+      "num_edges": 0,
+      "in_features": 8,
+      "out_features": 4,
+      "output_shape": [
+        0,
+        4
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 0.0,
+      "max_abs_err_vs_numpy_formula": 0.0,
+      "max_abs_err_vs_pyg": 0.0
+    },
+    {
+      "case": "有向图(星形 0->1,2,3 加 1->2)",
+      "dtype": "float64",
+      "num_nodes": 4,
+      "num_edges": 4,
+      "in_features": 8,
+      "out_features": 4,
+      "output_shape": [
+        4,
+        4
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 1.1102230246251565e-16,
+      "max_abs_err_vs_numpy_formula": 4.440892098500626e-16,
+      "max_abs_err_vs_pyg": 0.0
+    },
+    {
+      "case": "特征维度 1 -> 1",
+      "dtype": "float64",
+      "num_nodes": 4,
+      "num_edges": 6,
+      "in_features": 1,
+      "out_features": 1,
+      "output_shape": [
+        4,
+        1
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 0.0,
+      "max_abs_err_vs_numpy_formula": 1.1102230246251565e-16,
+      "max_abs_err_vs_pyg": 0.0
+    },
+    {
+      "case": "特征维度 128 -> 3",
+      "dtype": "float64",
+      "num_nodes": 4,
+      "num_edges": 6,
+      "in_features": 128,
+      "out_features": 3,
+      "output_shape": [
+        4,
+        3
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 1.1102230246251565e-16,
+      "max_abs_err_vs_numpy_formula": 4.440892098500626e-16,
+      "max_abs_err_vs_pyg": 0.0
+    },
+    {
+      "case": "特征维度 3 -> 64",
+      "dtype": "float64",
+      "num_nodes": 4,
+      "num_edges": 6,
+      "in_features": 3,
+      "out_features": 64,
+      "output_shape": [
+        4,
+        64
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 4.440892098500626e-16,
+      "max_abs_err_vs_numpy_formula": 2.220446049250313e-16,
+      "max_abs_err_vs_pyg": 0.0
+    },
+    {
+      "case": "随机有向多重图 N=200, E=1250",
+      "dtype": "float64",
+      "num_nodes": 200,
+      "num_edges": 1250,
+      "in_features": 32,
+      "out_features": 16,
+      "output_shape": [
+        200,
+        16
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 8.881784197001252e-16,
+      "max_abs_err_vs_numpy_formula": 8.881784197001252e-16,
+      "max_abs_err_vs_pyg": 0.0
+    },
+    {
+      "case": "普通无向图(路径 0-1-2-3)",
+      "dtype": "float32",
+      "num_nodes": 4,
+      "num_edges": 6,
+      "in_features": 8,
+      "out_features": 4,
+      "output_shape": [
+        4,
+        4
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 1.1920928955078125e-07,
+      "max_abs_err_vs_numpy_formula": 8.64078495421694e-08,
+      "max_abs_err_vs_pyg": 0.0
+    },
+    {
+      "case": "孤立点(节点 3、4 无边)",
+      "dtype": "float32",
+      "num_nodes": 5,
+      "num_edges": 4,
+      "in_features": 8,
+      "out_features": 4,
+      "output_shape": [
+        5,
+        4
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 5.960464477539063e-08,
+      "max_abs_err_vs_numpy_formula": 1.8389026923415486e-07,
+      "max_abs_err_vs_pyg": 0.0
+    },
+    {
+      "case": "自环(输入已含自环，节点 3 有两条)",
+      "dtype": "float32",
+      "num_nodes": 4,
+      "num_edges": 7,
+      "in_features": 8,
+      "out_features": 4,
+      "output_shape": [
+        4,
+        4
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 0.0,
+      "max_abs_err_vs_numpy_formula": 1.0922063675700144e-07,
+      "max_abs_err_vs_pyg": 0.0
+    },
+    {
+      "case": "重复边(每条边出现 3 次)",
+      "dtype": "float32",
+      "num_nodes": 4,
+      "num_edges": 18,
+      "in_features": 8,
+      "out_features": 4,
+      "output_shape": [
+        4,
+        4
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 1.1920928955078125e-07,
+      "max_abs_err_vs_numpy_formula": 3.0445570975423664e-07,
+      "max_abs_err_vs_pyg": 0.0
+    },
+    {
+      "case": "空图 N=5, E=0",
+      "dtype": "float32",
+      "num_nodes": 5,
+      "num_edges": 0,
+      "in_features": 8,
+      "out_features": 4,
+      "output_shape": [
+        5,
+        4
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 0.0,
+      "max_abs_err_vs_numpy_formula": 1.8389026923415486e-07,
+      "max_abs_err_vs_pyg": 0.0
+    },
+    {
+      "case": "空图 N=0, E=0",
+      "dtype": "float32",
+      "num_nodes": 0,
+      "num_edges": 0,
+      "in_features": 8,
+      "out_features": 4,
+      "output_shape": [
+        0,
+        4
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 0.0,
+      "max_abs_err_vs_numpy_formula": 0.0,
+      "max_abs_err_vs_pyg": 0.0
+    },
+    {
+      "case": "有向图(星形 0->1,2,3 加 1->2)",
+      "dtype": "float32",
+      "num_nodes": 4,
+      "num_edges": 4,
+      "in_features": 8,
+      "out_features": 4,
+      "output_shape": [
+        4,
+        4
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 0.0,
+      "max_abs_err_vs_numpy_formula": 1.708392303179096e-07,
+      "max_abs_err_vs_pyg": 0.0
+    },
+    {
+      "case": "特征维度 1 -> 1",
+      "dtype": "float32",
+      "num_nodes": 4,
+      "num_edges": 6,
+      "in_features": 1,
+      "out_features": 1,
+      "output_shape": [
+        4,
+        1
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 0.0,
+      "max_abs_err_vs_numpy_formula": 1.2157706841264826e-08,
+      "max_abs_err_vs_pyg": 0.0
+    },
+    {
+      "case": "特征维度 128 -> 3",
+      "dtype": "float32",
+      "num_nodes": 4,
+      "num_edges": 6,
+      "in_features": 128,
+      "out_features": 3,
+      "output_shape": [
+        4,
+        3
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 0.0,
+      "max_abs_err_vs_numpy_formula": 2.2891381679102096e-07,
+      "max_abs_err_vs_pyg": 2.384185791015625e-07
+    },
+    {
+      "case": "特征维度 3 -> 64",
+      "dtype": "float32",
+      "num_nodes": 4,
+      "num_edges": 6,
+      "in_features": 3,
+      "out_features": 64,
+      "output_shape": [
+        4,
+        64
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 1.1920928955078125e-07,
+      "max_abs_err_vs_numpy_formula": 1.2901862200820347e-07,
+      "max_abs_err_vs_pyg": 0.0
+    },
+    {
+      "case": "随机有向多重图 N=200, E=1250",
+      "dtype": "float32",
+      "num_nodes": 200,
+      "num_edges": 1250,
+      "in_features": 32,
+      "out_features": 16,
+      "output_shape": [
+        200,
+        16
+      ],
+      "all_finite": true,
+      "max_abs_err_dense_vs_message_passing": 2.384185791015625e-07,
+      "max_abs_err_vs_numpy_formula": 4.6747360826771e-07,
+      "max_abs_err_vs_pyg": 0.0
+    }
+  ],
+  "directed_graph_sym_vs_both": {
+    "max_abs_diff_sym_vs_both": 0.8274136045418105,
+    "max_abs_err_both_vs_numpy_formula": 2.220446049250313e-16,
+    "max_abs_err_both_vs_dgl": null
+  }
+}

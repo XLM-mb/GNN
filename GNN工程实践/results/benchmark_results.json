@@ -1,0 +1,36 @@
+{
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 14,
+  "torch": "2.10.0+cpu",
+  "in_features": 64,
+  "out_features": 32,
+  "warmup": 3,
+  "repeats": 20,
+  "rows": [
+    {
+      "num_nodes": 1000,
+      "num_edges": 10000,
+      "dense_ms": 0.9434499952476472,
+      "message_passing_ms": 0.9221000000252388,
+      "pyg_ms": 0.7403499912470579,
+      "max_abs_output_diff": 2.384185791015625e-07
+    },
+    {
+      "num_nodes": 5000,
+      "num_edges": 50000,
+      "dense_ms": 26.921099997707643,
+      "message_passing_ms": 3.477749996818602,
+      "pyg_ms": 3.0978999930084683,
+      "max_abs_output_diff": 2.384185791015625e-07
+    },
+    {
+      "num_nodes": 10000,
+      "num_edges": 100000,
+      "dense_ms": 95.3240500020911,
+      "message_passing_ms": 6.398999998054933,
+      "pyg_ms": 5.52600000082748,
+      "max_abs_output_diff": 2.980232238769531e-07
+    }
+  ]
+}
